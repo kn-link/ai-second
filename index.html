@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ボクサーのためのAI活用</title>
+<meta name="claude:search" content="ボクサー向けの無料特典ページ。試合の振り返り、1週間の練習計画、相手の分析メモ、試合前の約束づくり、応援やスポンサーへの案内文の5つの場面で使えるAIへの指示文を、コピーボタン付きで載せている。最初に書く選手の前提メモと、AIに決めさせないことの約束つき。黒と白と赤の、スマホで読む縦長のページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700&display=swap" rel="stylesheet">
+<style>
+/* KN-LINK 配色B：黒=見出し・暗い面／白=地／赤=1区画に1か所だけ（最も伝えたい1点） */
+:root{color-scheme:light;--k:#141414;--w:#FCFCFC;--r:#D7262E;--t:#3A3A3A;--s:#6B6B6B;--l:#8A8A8A;--dk:#C8C8C8;--p:#F0F0F0;--hr:#E0E0E0}
+*{box-sizing:border-box;min-width:0;border-radius:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--w);color:var(--t);font:16px/1.75 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-weight:700;color:var(--k);margin:0}
+h2{font-size:clamp(26px,6vw,36px);line-height:1.25;margin-bottom:20px}
+h3{font-size:22px;line-height:1.35}
+p{margin:0 0 14px}
+a{color:inherit}
+.band{padding:clamp(36px,7vw,72px) max(5vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+.dark{background:var(--k);color:var(--dk)}
+.dark h2,.dark h3{color:var(--w)}
+.copy{appearance:none;border:0;background:var(--r);color:var(--w);font:700 16px/1 "Noto Sans JP",sans-serif;min-height:48px;padding:0 22px;cursor:pointer}
+.copy:focus-visible,.say:focus-visible,a:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.8 "Noto Sans JP",sans-serif;color:var(--k);background:var(--p);padding:20px;border-left:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--k);color:var(--dk)}
+.hero .wrap{max-width:1080px;display:grid;gap:32px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end}
+.hero h1 span{display:inline-block}
+.hero h1{color:var(--w);font-size:clamp(36px,8.5vw,60px);line-height:1.12;margin-bottom:18px}
+.hero .sub{color:var(--w);font-size:clamp(19px,4.6vw,24px);font-weight:700;margin-bottom:10px}
+.hero .by{font-size:14px;color:var(--l);margin:22px 0}
+.hero .go{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;background:var(--r);color:var(--w);font-weight:700;text-decoration:none}
+.menu{background:var(--w);color:var(--t);padding:22px 22px 10px}
+.menu p{font-weight:700;color:var(--k);margin-bottom:6px}
+.menu ol{list-style:none;margin:0;padding:0}
+.menu li{border-top:1px solid var(--hr)}
+.menu a{display:flex;gap:14px;align-items:baseline;padding:13px 0;text-decoration:none;color:var(--k)}
+.menu b{font-family:"Zen Kaku Gothic New",sans-serif;font-size:22px;width:1.2em}
+.menu small{display:block;color:var(--s);font-size:13px;line-height:1.5}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <h1><span>AIを、</span><span>自分専属の</span><span>セコンドにする。</span></h1>
+      <p class="sub">ボクサーのための最初の5つの使い方</p>
+      <p>試合と練習を言葉にするプロンプト5選。ChatGPT・Claude・Geminiなど、文章でやりとりするAIで使えます。</p>
+      <p class="by">中野敬太｜KN-LINK BOXING CLUB 代表・ボクシングコーチ</p>
+      <a class="go" href="#memo">前提メモから始める</a>
+    </div>
+    <nav class="menu" aria-label="5つの使い方">
+      <p>最初の5つの使い方</p>
+      <ol>
+        <li><a href="#p1"><b>1</b><span>試合を振り返る<small>試合・スパーリングのあと</small></span></a></li>
+        <li><a href="#p2"><b>2</b><span>1週間の練習を組み立てる<small>週のはじめ</small></span></a></li>
+        <li><a href="#p3"><b>3</b><span>相手の映像メモを整理する<small>対戦相手が決まったら</small></span></a></li>
+        <li><a href="#p4"><b>4</b><span>試合の約束を言葉にする<small>試合の1〜2週間前</small></span></a></li>
+        <li><a href="#p5"><b>5</b><span>応援・スポンサーへの案内文<small>告知・お礼・報告のとき</small></span></a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<style>
+.corner{border-bottom:1px solid var(--hr)}
+.corner p.big span{display:inline-block}
+.corner p.big{font-family:"Zen Kaku Gothic New",sans-serif;font-size:clamp(22px,5.4vw,30px);line-height:1.45;color:var(--k);margin:0}
+</style>
+<section class="corner band">
+  <div class="wrap">
+    <p class="big"><span>試合中のセコンドは、</span><span>コーチです。</span><br><span>AIは、</span><span>リングの外の時間の</span><span>セコンドです。</span></p>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:4px solid var(--k)}
+.steps div{padding:18px 18px 4px 0}
+.steps div+div{padding-left:18px;border-left:1px solid var(--hr)}
+.steps h3{font-size:20px;margin-bottom:8px}
+.steps .now h3{color:var(--r)}
+.steps p{font-size:15px}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.steps div+div{padding-left:0;border-left:0;border-top:1px solid var(--hr)}}
+</style>
+<section id="future" class="band">
+  <div class="wrap">
+    <h2>使い続けると、こう変わる</h2>
+    <div class="steps">
+      <div class="now"><h3>今日</h3><p>試合や練習の振り返りを、AIとの会話で言葉にして残せる。</p></div>
+      <div><h3>3か月後</h3><p>判断の記録がたまり、次の作戦を自分の言葉で組み立てられる。ひとりの時間も、AIを相手に振り返れる。</p></div>
+      <div><h3>引退後</h3><p>言葉にしてきた判断が、指導や仕事に使える財産として残る。</p></div>
+    </div>
+    <p style="font-size:14px;color:var(--s);margin-top:18px">AIが試合に勝たせてくれるわけではありません。変わるのは、判断が言葉で残り、次に使えるようになることです。</p>
+  </div>
+</section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 28px}
+.nums b{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:clamp(30px,8vw,48px);line-height:1.1;color:var(--w)}
+.nums span{font-size:14px;color:var(--dk)}
+@media(max-width:420px){.nums{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="why" class="dark band">
+  <div class="wrap">
+    <h2>答えをもらうためではなく、考えを言葉にするために使う</h2>
+    <div class="nums">
+      <div><b>35戦</b><span>プロでの試合数。日本ランキング入り</span></div>
+      <div><b>3,000人以上</b><span>指導してきた人数。3歳から80歳まで</span></div>
+      <div><b>10か国</b><span>指導してきた国の数</span></div>
+    </div>
+    <p>コーチの仕事は、答えを渡すことではなく、問いを立てて相手の考えを深めることだと考えて指導してきました。ここにある5つの指示文も同じです。AIに答えを出させるより、AIに質問させて、あなたの判断を言葉にしていきます。</p>
+    <p>「なぜ失敗したか」より「次はどうするか」。振り返りは、次の試合で使える形で残します。</p>
+  </div>
+</section>
+
+<style>
+.how ol{counter-reset:n;list-style:none;margin:0 0 36px;padding:0}
+.how ol>li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--hr)}
+.how ol>li::before{content:counter(n);font:700 26px/1.2 "Zen Kaku Gothic New",sans-serif;color:var(--k)}
+.how ol>li b{color:var(--k)}
+.rules{border:1px solid var(--k);padding:22px;background:var(--w)}
+.rules h3{margin-bottom:10px}
+.rules ul{margin:0;padding-left:1.2em}
+.rules li{margin:8px 0}
+.rules li.hl{color:var(--r);font-weight:700}
+</style>
+<section id="how" class="how band" style="background:var(--p)">
+  <div class="wrap">
+    <h2>使い方は3つだけ</h2>
+    <ol>
+      <li><span><b>最初に1回だけ、「選手の前提メモ」を書く。</b>このメモを毎回いっしょに貼ると、AIの答えがあなた向けになります。</span></li>
+      <li><span><b>使いたい場面の指示文を「コピー」して、AIに貼る。</b>【 】の中を、自分の言葉で埋めてから送ります。</span></li>
+      <li><span><b>返ってきた答えに、2〜3回言い返して仕上げる。</b>1回で完成させなくて大丈夫です。言い返し方はページの下にあります。</span></li>
+    </ol>
+    <div class="rules">
+      <h3>使う前の約束</h3>
+      <ul>
+        <li class="hl">減量・体重・食事・ケガ・体調は、AIに決めさせない。トレーナー・医師・コーチと決める。</li>
+        <li>作戦と練習の最終決定は、コーチとあなた。AIの答えは「考える材料」。</li>
+        <li>相手やジムの仲間の個人情報、人に話していない話は入れない。</li>
+        <li>使うAIの利用規約（年齢の条件、入力した内容が学習に使われるかの設定）を確かめる。18歳未満の選手は、保護者やコーチと一緒に使う。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.block{margin-top:18px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bar span{font-size:14px;color:var(--s)}
+details{margin-top:18px;border-top:1px solid var(--hr);padding-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--k);min-height:44px;display:flex;align-items:center}
+details pre{background:var(--w);border:1px solid var(--hr)}
+.note{font-size:13px;color:var(--s);margin-top:8px}
+</style>
+<section id="memo" class="band">
+  <div class="wrap">
+    <h2>最初に1回だけ：選手の前提メモ</h2>
+    <p>あなたがどんな選手で、何を大事にしているか。AIはこれを知らないと、誰にでも当てはまる答えしか返せません。書いたらスマホのメモに保存し、毎回の指示文の【前提メモを貼る】の所に貼ります。</p>
+    <div class="block">
+      <div class="bar"><span>コピーして、【 】を埋める</span><button class="copy" data-copy="t0">コピー</button></div>
+<pre id="t0"># 私の前提（選手の前提メモ）
+- 目指す姿：【次の試合・1年後・3年後に、どうなっていたいか】
+- 迷ったときに選ぶ方：【例：打ち合いになりそうなら、一度距離を取り直す】
+- やらないこと：【捨てる技、やらない練習】
+- 減らしたいこと：【練習以外で時間をとられていること】
+- いまの課題：【自分で分かっている弱点】
+- 基本情報：【階級／構え（オーソドックス・サウスポー）／戦績／練習できる曜日と時間】</pre>
+    </div>
+    <details>
+      <summary>記入例を見る</summary>
+<pre># 私の前提（選手の前提メモ）
+- 目指す姿：次の試合で、最後まで自分の距離で戦い切る。1年後に日本ランキング入り
+- 迷ったときに選ぶ方：打ち合いになりそうなら、一度距離を取り直す
+- やらないこと：疲れてから、大振りの右を打つこと
+- 減らしたいこと：仕事のあとの移動と、SNSの返信
+- いまの課題：後半にガードが下がる
+- 基本情報：スーパーフェザー級／オーソドックス／プロ5戦4勝1敗／平日の夜に週4回</pre>
+      <p class="note">説明のためにつくった架空の選手の例です。</p>
+    </details>
+  </div>
+</section>
+
+<style>
+.p{border-top:1px solid var(--hr)}
+.p .no{font-family:"Zen Kaku Gothic New",sans-serif;font-size:clamp(44px,11vw,64px);line-height:1;color:var(--k);margin-bottom:6px}
+.p h2{margin-bottom:16px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-top:4px solid var(--k);margin-bottom:16px}
+.meta div{padding:12px 16px 2px 0}
+.meta div+div{padding-left:16px;border-left:1px solid var(--hr)}
+.meta b{display:block;font-size:13px;color:var(--s);font-weight:400}
+.meta p{color:var(--k);margin:0 0 10px}
+.word{color:var(--t)}
+@media(max-width:520px){.meta{grid-template-columns:minmax(0,1fr)}.meta div+div{padding-left:0;border-left:0;border-top:1px solid var(--hr)}}
+</style>
+
+<section id="p1" class="p band">
+  <div class="wrap">
+    <p class="no">1</p>
+    <h2>試合を振り返る</h2>
+    <div class="meta">
+      <div><b>使う場面</b><p>試合やスパーリングのあと。映像を見ながら</p></div>
+      <div><b>できあがるもの</b><p>ラウンドごとの振り返りの表と、次に試すこと3つ</p></div>
+    </div>
+    <p class="word">勝った試合ほど、振り返りを残してください。うまくいった理由が言葉になっていないと、次に同じことができません。</p>
+    <div class="block">
+      <div class="bar"><span>コピーして、AIに貼る</span><button class="copy" data-copy="t1">コピー</button></div>
+<pre id="t1"># あなたの役割
+あなたは、私の試合をいっしょに振り返るボクシングのセコンドです。
+
+# 目的
+試合（スパーリング）での判断を言葉にして、次の試合で使える形で残す。
+
+# 私の情報
+- 私の前提：【前提メモを貼る】
+- 試合の結果：【勝敗・ラウンド数・決まり方】
+- ラウンドごとに覚えていること：【1R：〜／2R：〜】
+- コーチ・セコンドに言われたこと：【 】
+
+# お願い
+1. ラウンドごとに「うまくいった判断」と「迷った・遅れた判断」に分ける
+2. その場面で何を見て、どう決めたのかを、私が自分の言葉で書けるように質問する（1回に2つまで）
+3. 最後に、次の練習で試すことを3つにしぼる
+
+# 出し方
+- 表（列：ラウンド／起きたこと／そのときの判断／次はどうするか）
+- 表の下に、次に試すこと3つ
+
+# 守ること
+- 私が書いていないことを、事実として足さない。推測は「推測」と書く
+- 責める言い方をしない。「なぜ」より「次はどうするか」で書く
+- コーチの指示と違う提案は、「コーチに確認すること」として分けて書く</pre>
+    </div>
+  </div>
+</section>
+
+<section id="p2" class="p band">
+  <div class="wrap">
+    <p class="no">2</p>
+    <h2>1週間の練習を組み立てる</h2>
+    <div class="meta">
+      <div><b>使う場面</b><p>週のはじめ。コーチの指示を、自分の1週間に落とし込むとき</p></div>
+      <div><b>できあがるもの</b><p>曜日ごとのテーマと、1日1つの「確かめること」</p></div>
+    </div>
+    <p class="word">メニューを増やすより、1日のテーマを1つに絞る。そのほうが、練習の最後に振り返れます。</p>
+    <div class="block">
+      <div class="bar"><span>コピーして、AIに貼る</span><button class="copy" data-copy="t2">コピー</button></div>
+<pre id="t2"># あなたの役割
+あなたは、私の練習の組み立てを手伝うセコンドです。
+
+# 目的
+コーチの指示と、いまの課題から、1週間の練習のテーマを決める。
+
+# 私の情報
+- 私の前提：【前提メモを貼る】
+- 次の試合（目標）まで：【あと○週】
+- 今週練習できる日と時間：【例：月・水・金 19〜21時、土の午前】
+- コーチの指示：【言われたことをそのまま】
+- 先週の振り返り：【あれば、1の結果を貼る】
+
+# お願い
+1. コーチの指示をいちばん優先して、曜日ごとのテーマを1つずつ決める
+2. 各日に「練習の最後に確かめること」を1つ書く
+3. 休む日を必ず入れる
+
+# 出し方
+- 表（列：曜日／テーマ／確かめること）
+
+# 守ること
+- コーチの指示を変えない。違う考えがあれば「コーチに相談すること」として分けて書く
+- 減量・体重・食事・ケガについての指示は出さない。その話が出たら「トレーナー・医師に相談」とだけ書く
+- 練習の量を増やす提案はしない</pre>
+    </div>
+  </div>
+</section>
+
+<section id="p3" class="p band">
+  <div class="wrap">
+    <p class="no">3</p>
+    <h2>相手の映像メモを整理する</h2>
+    <div class="meta">
+      <div><b>使う場面</b><p>対戦相手が決まり、相手の映像を見たあと</p></div>
+      <div><b>できあがるもの</b><p>相手の特徴の整理表と、作戦の候補3つ（それぞれの危険つき）</p></div>
+    </div>
+    <p class="word">作戦を決めるのは、コーチとあなたです。AIには、見たことの整理と、見落としの確認を任せます。</p>
+    <div class="block">
+      <div class="bar"><span>コピーして、AIに貼る</span><button class="copy" data-copy="t3">コピー</button></div>
+<pre id="t3"># あなたの役割
+あなたは、相手の映像メモを整理する、分析担当のセコンドです。
+
+# 目的
+映像を見て気づいたことを整理し、コーチと話すための作戦の材料をつくる。
+
+# 私の情報
+- 私の前提：【前提メモを貼る】
+- 相手の基本：【階級・構え・公開されている戦績】
+- 映像を見て気づいたこと：【箇条書きで、思ったまま】
+
+# お願い
+1. 気づいたことを「得意」「苦手」「くせ」「まだ分からないこと」に分ける
+2. 私の強みや課題とぶつかる所を、3つ挙げる
+3. 作戦の候補を3つ出し、それぞれの危険も1行ずつ書く
+4. もう一度映像で確かめるべき所を挙げる
+
+# 出し方
+- 整理表（列：分類／内容／映像のどの場面か）
+- 作戦の候補3つ（各2行）
+
+# 守ること
+- 私が書いていない相手の特徴を、事実として作らない
+- うわさや、相手の私生活・個人情報は扱わない
+- 作戦は「候補」として書き、決めつけない</pre>
+    </div>
+  </div>
+</section>
+
+<section id="p4" class="p band">
+  <div class="wrap">
+    <p class="no">4</p>
+    <h2>試合の約束を言葉にする</h2>
+    <div class="meta">
+      <div><b>使う場面</b><p>試合の1〜2週間前。頭の中がまとまらないとき</p></div>
+      <div><b>できあがるもの</b><p>コーナーで思い出せる「試合の約束」3つ</p></div>
+    </div>
+    <p class="word">苦しい場面で思い出せるのは、短い言葉だけです。試合の前に、短くしておきます。</p>
+    <div class="block">
+      <div class="bar"><span>コピーして、AIに貼る</span><button class="copy" data-copy="t4">コピー</button></div>
+<pre id="t4"># あなたの役割
+あなたは、試合前の考えを整理するセコンドです。
+
+# 目的
+試合で守る約束を、苦しい場面でも思い出せる短い言葉にする。
+
+# 私の情報
+- 私の前提：【前提メモを貼る】
+- 試合のテーマ：【コーチと決めた作戦】
+- 気になっていること・不安なこと：【思ったまま】
+- うまくいったときのイメージ：【 】
+
+# お願い
+1. 気になっていることを「準備できること」と「準備できないこと」に分ける
+2. 準備できることは、試合までにやることを1つずつ書く
+3. 試合で守る約束を3つ、それぞれ10文字前後の短い言葉にする
+
+# 出し方
+- 2列の表（準備できること／準備できないこと）
+- 約束3つ（短い言葉と、その意味を1行で）
+
+# 守ること
+- 気合や根性の言葉で終わらせない。行動の言葉で書く
+- コーチと決めた作戦を変えない
+- 体調・減量・ケガの判断はしない。その話が出たら「トレーナー・医師に相談」とだけ書く</pre>
+    </div>
+  </div>
+</section>
+
+<section id="p5" class="p band">
+  <div class="wrap">
+    <p class="no">5</p>
+    <h2>応援・スポンサーへの案内文</h2>
+    <div class="meta">
+      <div><b>使う場面</b><p>試合の告知、チケットのお願い、スポンサーへのお礼や報告</p></div>
+      <div><b>できあがるもの</b><p>LINE用の短い文と、メール用の文の2案</p></div>
+    </div>
+    <p class="word">ボクサーは、自分という事業の経営者でもあります。案内の文が早く整えば、そのぶん練習に時間を戻せます。</p>
+    <div class="block">
+      <div class="bar"><span>コピーして、AIに貼る</span><button class="copy" data-copy="t5">コピー</button></div>
+<pre id="t5"># あなたの役割
+あなたは、選手の広報を手伝うセコンドです。
+
+# 目的
+応援してくれる人やスポンサーに、気持ちよく読んでもらえる案内文をつくる。
+
+# 私の情報
+- 私の前提：【前提メモを貼る】
+- 試合の情報：【日時・会場・対戦相手・チケットの買い方】
+- お願いしたいこと：【観戦・チケット・スポンサー・お礼と報告 など】
+- 相手との関係：【家族・友人・職場・スポンサー企業 など】
+
+# お願い
+1. LINE用（200字以内）と、メール用（件名つき）の2案を書く
+2. この試合にかける私の思いを、1〜2文入れる
+3. 試合のあとに結果を報告することを、1文で伝える
+
+# 出し方
+- LINE用、メール用の順に、そのまま送れる形で
+
+# 守ること
+- 日時・会場・金額は、私が書いたとおりに書く。足りない所は【要確認】と書く
+- 「必ず勝ちます」など、約束できないことは書かない
+- 押しつけがましい言い方をしない</pre>
+    </div>
+  </div>
+</section>
+
+<style>
+.says{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:8px}
+.say{appearance:none;text-align:left;background:var(--w);border:1px solid var(--k);color:var(--k);font:16px/1.5 "Noto Sans JP",sans-serif;padding:12px 16px;min-height:48px;cursor:pointer}
+.say small{display:block;color:var(--s);font-size:13px}
+</style>
+<section id="say" class="band" style="background:var(--p)">
+  <div class="wrap">
+    <h2>答えがしっくりこないときの、言い返し方</h2>
+    <p>タップするとコピーできます。AIとの会話に、そのまま送ってください。</p>
+    <div class="says">
+      <button class="say" data-text="もっと短くしてください。コーナーで言える長さにしてください。">もっと短くしてください。コーナーで言える長さにしてください。<small>長くて使えないとき</small></button>
+      <button class="say" data-text="私の前提メモと合っていない所を教えてください。">私の前提メモと合っていない所を教えてください。<small>自分らしくない答えのとき</small></button>
+      <button class="say" data-text="足りない情報があれば、答える前に質問してください。">足りない情報があれば、答える前に質問してください。<small>答えがありきたりなとき</small></button>
+      <button class="say" data-text="コーチの指示と違う所を、分けて書いてください。">コーチの指示と違う所を、分けて書いてください。<small>コーチと話す前に</small></button>
+      <button class="say" data-text="推測で書いた所に、印をつけてください。">推測で書いた所に、印をつけてください。<small>本当かどうか分からないとき</small></button>
+    </div>
+  </div>
+</section>
+
+<style>
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:4px solid var(--k)}
+.split div{padding:18px 18px 4px 0}
+.split div+div{padding-left:18px;border-left:1px solid var(--hr)}
+.split h3{font-size:20px;margin-bottom:8px}
+.split .hl h3{color:var(--r)}
+.split ul{margin:0;padding-left:1.2em}
+.split li{margin:6px 0}
+@media(max-width:560px){.split{grid-template-columns:minmax(0,1fr)}.split div+div{padding-left:0;border-left:0;border-top:1px solid var(--hr)}}
+</style>
+<section id="role" class="band">
+  <div class="wrap">
+    <h2>AIに任せること、自分で決めること</h2>
+    <div class="split">
+      <div>
+        <h3>AIに任せる</h3>
+        <ul>
+          <li>振り返りの整理</li>
+          <li>練習の組み立ての下書き</li>
+          <li>映像メモの整理と、見落としの確認</li>
+          <li>案内文の下書き</li>
+          <li>あなたの考えを引き出す質問</li>
+        </ul>
+      </div>
+      <div class="hl">
+        <h3>自分とコーチが決める</h3>
+        <ul>
+          <li>作戦と練習の最終決定</li>
+          <li>減量・体重・ケガ・体調（トレーナー・医師と）</li>
+          <li>試合に出るかどうか</li>
+          <li>人に送る前の、最後の確認</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.me p{max-width:640px}
+.me ul{margin:0 0 24px;padding-left:1.2em}
+.me li{margin:4px 0}
+.ask{border:1px solid var(--dk);padding:22px;margin-top:8px}
+.ask h3{margin-bottom:10px}
+.ask p{color:var(--w);margin-bottom:8px}
+footer{background:var(--k);color:var(--l);font-size:13px;padding:24px max(5vw,16px) 40px;border-top:1px solid var(--t)}
+footer p{max-width:760px;margin:0 auto 6px}
+</style>
+<section id="me" class="me dark band">
+  <div class="wrap">
+    <h2>中野敬太について</h2>
+    <ul>
+      <li>KN-LINK BOXING CLUB 代表・ボクシングコーチ</li>
+      <li>ボクシング歴25年以上。プロ35戦、日本ランキング入り</li>
+      <li>世界10か国で指導。3,000人以上を指導（3歳から80歳まで）</li>
+      <li>自分の仕事でも、役割ごとに分けたAIを使い込んでいる</li>
+    </ul>
+    <div class="ask">
+      <h3>使ってみたら、このLINEに一言ください</h3>
+      <p>「1を使った」「ここが分かりにくい」など、ひとことで大丈夫です。中野が読んで返信します。</p>
+    </div>
+  </div>
+</section>
+<footer>
+  <p>© 2026 株式会社KN-LINK　ご自身の練習には自由にお使いください。資料の転載・再配布はご遠慮ください。</p>
+  <p>AIの答えには、事実と違う内容がふくまれることがあります。送る前・決める前に、必ず自分とコーチで確かめてください。</p>
+</footer>
+
+<script>
+{
+  const flash = (b, t) => {
+    if (!b.dataset.label) b.dataset.label = b.innerHTML;
+    b.textContent = t;
+    clearTimeout(b._t);
+    b._t = setTimeout(() => { b.innerHTML = b.dataset.label; }, 1800);
+  };
+  const fallback = (text) => {
+    const a = document.createElement('textarea');
+    a.value = text;
+    a.setAttribute('readonly', '');
+    a.style.position = 'fixed';
+    a.style.opacity = '0';
+    document.body.appendChild(a);
+    a.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    a.remove();
+    return ok;
+  };
+  const copy = async (b, text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      flash(b, 'コピーしました');
+    } catch (e) {
+      flash(b, fallback(text) ? 'コピーしました' : '長押しで選んでコピーしてください');
+    }
+  };
+  document.querySelectorAll('.copy').forEach(b => {
+    b.addEventListener('click', () => {
+      const el = document.getElementById(b.dataset.copy);
+      if (el) copy(b, el.textContent);
+    });
+  });
+  document.querySelectorAll('.say').forEach(b => {
+    b.addEventListener('click', () => copy(b, b.dataset.text));
+  });
+}
+</script>
+</body>
+</html>
